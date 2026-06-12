@@ -11,7 +11,14 @@ Click **[Use this template → Create a new repository](../../generate)** (top o
 Make it **private**, in your own account. Now you have your own copy — call it e.g.
 `my-commercetools-storefront`.
 
-## 2. Open it in Claude Code
+## 2. Give Claude access to your repo (web)
+
+Install the **[Claude GitHub app](https://github.com/apps/claude/installations/new)** and grant it
+access to your new repo (pick it under *Only select repositories*, or *All repositories*). This is
+**required** for the web flow — enabling the GitHub *connector* inside Claude is **not** enough on its
+own; without the app installed on the repo, the magic link below will keep asking you to pick a repo.
+
+## 3. Open it in Claude Code
 
 ### On the web — the magic link
 
@@ -36,9 +43,9 @@ plugin already loaded. Then just type a first message (see step 3).
 ### Locally
 
 Clone your repo and open it in Claude Code (or Cursor) — the plugin installs from
-`.claude/settings.json` on the first session.
+`.claude/settings.json` on the first session. (The GitHub app step above is web-only.)
 
-## 3. Ask Claude to build
+## 4. Ask Claude to build
 
 A good first message:
 
@@ -47,7 +54,7 @@ A good first message:
 
 Claude will scaffold a Next.js storefront and, when ready, deploy it with the plugin's deploy command.
 
-## 4. Connect your project (credentials)
+## 5. Connect your project (credentials)
 
 The storefront talks to your commercetools project via a **Frontend B2C/B2B API client**. When Claude
 asks, create one in Merchant Center (Settings → Developer settings → API clients → the *Frontend B2C*
