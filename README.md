@@ -1,12 +1,58 @@
 # commercetools storefront — Claude Code scaffold (template)
 
-A GitHub **template** for spinning up a commercetools storefront with **Claude Code**.
+A GitHub **template** for building a [commercetools](https://commercetools.com) storefront with
+**Claude Code**. The commercetools plugin (the `commercetools-storefront` skill, the platform/checkout
+skills, and the project-setup/deploy commands) is **pre-configured** in `.claude/settings.json`, so it
+auto-installs the moment Claude opens this repo — locally or on the web. Nothing to install by hand.
 
-1. Click **Use this template → Create a new repository** (make it private, in your account).
-2. Open the new repo in [Claude Code on the web](https://claude.ai/code) (or locally).
-3. Trust the repo when prompted — the commercetools plugin auto-installs from
-   [`commercetools/commercetools-ai-plugins`](https://github.com/commercetools/commercetools-ai-plugins)
-   (see `.claude/settings.json`).
-4. Ask Claude to follow the **commercetools-storefront** skill to scaffold and deploy.
+## 1. Create your repo from this template
 
-See [`CLAUDE.md`](./CLAUDE.md) for details (credentials, deploy, sample-data note).
+Click **[Use this template → Create a new repository](../../generate)** (top of the GitHub page).
+Make it **private**, in your own account. Now you have your own copy — call it e.g.
+`my-commercetools-storefront`.
+
+## 2. Open it in Claude Code
+
+### On the web — the magic link
+
+Open your new repo directly in Claude Code on the web with this URL (swap in **your** `owner/repo`):
+
+```
+https://claude.ai/code?repositories=YOUR_GITHUB_USERNAME/my-commercetools-storefront
+```
+
+That's the no-prompt magic link: it preselects your repo and drops you into a fresh session with the
+plugin already loaded. Then just type a first message (see step 3).
+
+> **Prefill the prompt too (optional).** `claude.ai/code` accepts a `prompt` parameter alongside
+> `repositories`, so you can open the repo *and* prefill the build instruction in one link:
+> ```
+> https://claude.ai/code?repositories=YOUR_GITHUB_USERNAME/my-commercetools-storefront&prompt=Build%20a%20commercetools%20storefront%20in%20this%20repo%2C%20then%20deploy%20it.%20Follow%20the%20commercetools-storefront%20skill.
+> ```
+> URL-encode the prompt text. You still press **Enter** to start. (For very long prompts, use
+> `prompt_url=<url-to-a-text-file>` instead.) This is what the commercetools "Build with AI" bridge
+> uses to launch per-use-case storefronts from this template.
+
+### Locally
+
+Clone your repo and open it in Claude Code (or Cursor) — the plugin installs from
+`.claude/settings.json` on the first session.
+
+## 3. Ask Claude to build
+
+A good first message:
+
+> Build a commercetools storefront in this repo, then deploy it. Follow the commercetools-storefront
+> skill. My project key is `<KEY>`, region `<REGION>`. Build against the project's existing sample data.
+
+Claude will scaffold a Next.js storefront and, when ready, deploy it with the plugin's deploy command.
+
+## 4. Connect your project (credentials)
+
+The storefront talks to your commercetools project via a **Frontend B2C/B2B API client**. When Claude
+asks, create one in Merchant Center (Settings → Developer settings → API clients → the *Frontend B2C*
+or *Frontend B2B* template), copy it as **environment variables**, and paste the `export CTP_*` block
+into the chat — Claude writes it to `.env`. **Never commit `.env`.**
+
+See [`CLAUDE.md`](./CLAUDE.md) for the full details (deploy, sample-data note, keeping the plugin
+current).
