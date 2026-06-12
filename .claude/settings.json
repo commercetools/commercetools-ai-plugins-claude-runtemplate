@@ -1,0 +1,9 @@
+{
+  "extraKnownMarketplaces": {
+    "commercetools": {
+      "source": { "source": "github", "repo": "commercetools/commercetools-ai-plugins" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": ["commercetools@commercetools"]
+}
